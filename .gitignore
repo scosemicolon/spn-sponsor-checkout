@@ -1,0 +1,8 @@
+.env
+spn-config.php
+vendor/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+uploads/
+

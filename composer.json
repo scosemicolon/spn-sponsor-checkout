@@ -1,0 +1,7 @@
+{
+  "require": {
+    "stripe/stripe-php": "^17.0",
+    "ext-pdo": "*",
+    "ext-fileinfo": "*"
+  }
+}

@@ -21,4 +21,6 @@ return [
     'reservation_minutes' => 30,
     'max_image_bytes' => 15 * 1024 * 1024,
     'max_video_bytes' => 250 * 1024 * 1024,
+    // Server-side video inspection. The executable must be available to the PHP service user.
+    'ffprobe_path' => '/usr/bin/ffprobe',
 ];

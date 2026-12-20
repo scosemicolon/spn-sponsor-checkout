@@ -7,7 +7,7 @@ function spn_config(): array
 {
     static $config;
     if (is_array($config)) return $config;
-    $path = __DIR__ . '/spn-config.php';
+    $path = getenv('SPN_CONFIG_PATH') ?: (__DIR__ . '/spn-config.php');
     if (!is_file($path)) throw new RuntimeException('SPN storage configuration is unavailable.');
     $config = require $path;
     foreach (['upload_root', 'database_path', 'monthly_capacity', 'reservation_minutes'] as $key) {
@@ -39,7 +39,7 @@ function spn_db(): PDO
         id TEXT PRIMARY KEY,
         request_id TEXT NOT NULL UNIQUE,
         month TEXT NOT NULL,
-        format TEXT NOT NULL CHECK(format IN ('image','video')),
+        format TEXT NOT NULL CHECK(format IN ('sponsor')),
         status TEXT NOT NULL CHECK(status IN ('pending','booked','live','cancelled','refunded')),
         upload_directory TEXT NOT NULL,
         checkout_session_id TEXT UNIQUE,
@@ -107,7 +107,7 @@ function spn_availability(PDO $db): array
     return $result;
 }
 
-function spn_reserve_campaign(string $requestId, string $month, string $format): array
+function spn_reserve_campaign(string $requestId, string $month): array
 {
     if (!spn_month_is_open($month)) throw new InvalidArgumentException('Choose one of the next 12 campaign months.');
     $db = spn_db();
@@ -132,12 +132,12 @@ function spn_reserve_campaign(string $requestId, string $month, string $format):
         $now = time();
         $insert = $db->prepare("INSERT INTO campaigns (id,request_id,month,format,status,upload_directory,created_at,hold_expires_at,updated_at) VALUES (:id,:request_id,:month,:format,'pending',:directory,:created,:expires,:updated)");
         $insert->execute([
-            ':id' => $id, ':request_id' => $requestId, ':month' => $month, ':format' => $format,
+            ':id' => $id, ':request_id' => $requestId, ':month' => $month, ':format' => 'sponsor',
             ':directory' => $directory, ':created' => $now,
             ':expires' => $now + ((int)spn_config()['reservation_minutes'] * 60), ':updated' => $now,
         ]);
         $db->commit();
-        return ['id' => $id, 'request_id' => $requestId, 'month' => $month, 'format' => $format, 'status' => 'pending', 'upload_directory' => $directory];
+        return ['id' => $id, 'request_id' => $requestId, 'month' => $month, 'format' => 'sponsor', 'status' => 'pending', 'upload_directory' => $directory];
     } catch (Throwable $error) {
         if ($db->inTransaction()) $db->rollBack();
         throw $error;
@@ -146,33 +146,72 @@ function spn_reserve_campaign(string $requestId, string $month, string $format):
 
 function spn_store_uploads(array $campaign, array $files): array
 {
-    $format = $campaign['format'];
-    $field = $format === 'image' ? 'images' : 'videos';
-    $items = $files[$field] ?? null;
-    if (!$items || !is_array($items['name'] ?? null)) throw new InvalidArgumentException('Choose at least one creative file.');
-    $indexes = array_keys(array_filter($items['name'], static fn($name) => $name !== ''));
-    if (count($indexes) < 1 || count($indexes) > 6) throw new InvalidArgumentException('Choose between one and six creative files.');
-
-    $allowed = $format === 'image'
-        ? ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif']
-        : ['video/mp4' => 'mp4', 'video/quicktime' => 'mov', 'video/webm' => 'webm'];
-    $maxBytes = (int)spn_config()[$format === 'image' ? 'max_image_bytes' : 'max_video_bytes'];
+    $singleFields = [
+        'transparent_logo' => ['image/png' => 'png', 'image/gif' => 'gif'],
+        'full_logo' => ['image/png' => 'png', 'image/gif' => 'gif'],
+        'video' => ['video/mp4' => 'mp4', 'video/webm' => 'webm'],
+        'extra_video' => ['video/mp4' => 'mp4', 'video/webm' => 'webm'],
+        'extra_image' => ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif'],
+    ];
+    $hasLogo = spn_has_upload($files['transparent_logo'] ?? null) || spn_has_upload($files['full_logo'] ?? null);
+    if (!$hasLogo) throw new InvalidArgumentException('Choose either a transparent logo or a full logo.');
     spn_mkdir_private($campaign['upload_directory']);
     $saved = [];
-    $finfo = new finfo(FILEINFO_MIME_TYPE);
-    foreach ($indexes as $index) {
-        $tmp = (string)$items['tmp_name'][$index];
-        if (($items['error'][$index] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) throw new InvalidArgumentException('One of the creative files could not be uploaded.');
-        if ((int)$items['size'][$index] > $maxBytes) throw new InvalidArgumentException('One of the creative files is too large.');
-        $mime = (string)$finfo->file($tmp);
-        if (!isset($allowed[$mime])) throw new InvalidArgumentException('One of the creative file types is not permitted.');
-        $filename = sprintf('%02d-%s.%s', count($saved) + 1, bin2hex(random_bytes(10)), $allowed[$mime]);
-        $destination = $campaign['upload_directory'] . DIRECTORY_SEPARATOR . $filename;
-        if (!move_uploaded_file($tmp, $destination)) throw new RuntimeException('Creative storage failed.');
-        chmod($destination, 0640);
-        $saved[] = $filename;
+    foreach ($singleFields as $field => $allowed) {
+        if (!spn_has_upload($files[$field] ?? null)) continue;
+        $saved[] = spn_validate_and_store_file($campaign, $field, $files[$field], $allowed, str_contains($field, 'video'));
+    }
+    $banners = $files['banners'] ?? null;
+    $names = is_array($banners['name'] ?? null) ? array_keys(array_filter($banners['name'], static fn($name) => $name !== '')) : [];
+    if (count($names) > 6) throw new InvalidArgumentException('Choose no more than six banner or wallpaper files.');
+    foreach ($names as $index) {
+        $item = ['name' => $banners['name'][$index], 'tmp_name' => $banners['tmp_name'][$index], 'error' => $banners['error'][$index], 'size' => $banners['size'][$index]];
+        $saved[] = spn_validate_and_store_file($campaign, 'banner', $item, ['image/jpeg' => 'jpg', 'image/png' => 'png'], false);
     }
     return $saved;
+}
+
+function spn_has_upload(?array $item): bool
+{
+    return is_array($item) && ($item['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE && ($item['name'] ?? '') !== '';
+}
+
+function spn_validate_and_store_file(array $campaign, string $field, array $item, array $allowed, bool $video): string
+{
+    $tmp = (string)($item['tmp_name'] ?? '');
+    if (($item['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) throw new InvalidArgumentException('One of the creative files could not be uploaded.');
+    $maxBytes = (int)spn_config()[$video ? 'max_video_bytes' : 'max_image_bytes'];
+    if ((int)($item['size'] ?? 0) > $maxBytes) throw new InvalidArgumentException('One of the creative files is too large.');
+    $mime = (string)(new finfo(FILEINFO_MIME_TYPE))->file($tmp);
+    if (!isset($allowed[$mime])) throw new InvalidArgumentException('One of the creative file types is not permitted.');
+    if (in_array($field, ['transparent_logo', 'full_logo'], true)) {
+        $size = @getimagesize($tmp);
+        if (!$size || $size[0] < 400 || $size[1] < 400) throw new InvalidArgumentException('Each logo must be at least 400 by 400 pixels.');
+    }
+    if ($video) spn_validate_video($tmp);
+    $filename = sprintf('%02d-%s-%s.%s', count(glob($campaign['upload_directory'] . DIRECTORY_SEPARATOR . '*') ?: []) + 1, $field, bin2hex(random_bytes(10)), $allowed[$mime]);
+    $destination = $campaign['upload_directory'] . DIRECTORY_SEPARATOR . $filename;
+    if (!move_uploaded_file($tmp, $destination)) throw new RuntimeException('Creative storage failed.');
+    chmod($destination, 0640);
+    return $filename;
+}
+
+function spn_validate_video(string $path): void
+{
+    $probe = (string)(spn_config()['ffprobe_path'] ?? '');
+    if ($probe === '' || !is_executable($probe)) throw new RuntimeException('Video inspection is unavailable.');
+    $command = escapeshellarg($probe) . ' -v error -select_streams v:0 -show_entries stream=width,height:format=duration -of json ' . escapeshellarg($path);
+    exec($command, $output, $code);
+    $data = json_decode(implode("\n", $output), true);
+    $stream = $data['streams'][0] ?? [];
+    $width = (int)($stream['width'] ?? 0);
+    $height = (int)($stream['height'] ?? 0);
+    $duration = (float)($data['format']['duration'] ?? 0);
+    $ratio = $height > 0 ? $width / $height : 0;
+    $validRatio = abs($ratio - (16 / 9)) < 0.02 || abs($ratio - (4 / 3)) < 0.02;
+    if ($code !== 0 || $duration < 5 || $duration > 60 || $height < 720 || !$validRatio) {
+        throw new InvalidArgumentException('Videos must be 5 to 60 seconds, at least 720p, and either 16:9 or 4:3.');
+    }
 }
 
 function spn_attach_checkout(string $campaignId, string $sessionId): void

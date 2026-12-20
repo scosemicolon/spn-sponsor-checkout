@@ -2,383 +2,82 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a0a">
-  <meta name="description" content="Plan a monthly sponsor campaign with Super Phoenix Network.">
-  <title>Super Phoenix Network | Sponsor Campaign</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Plan a $500 monthly sponsorship campaign with Super Phoenix Network.">
+  <title>Super Phoenix Network | Sponsor a Broadcast</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-:root {
-  --bg: #0a0a0a;
-  --surface: #111;
-  --surface-2: #161616;
-  --border: #242424;
-  --border-bright: #393939;
-  --lime: #c8ff00;
-  --lime-dim: #8aaf00;
-  --red: #f3003a;
-  --text: #e8e6e2;
-  --muted: #8b8782;
-  --font: "Space Grotesk", sans-serif;
-  --display: "Barlow Condensed", sans-serif;
-  --mono: "Space Mono", monospace;
-}
-
-.form-status { margin: 14px 0 0; color: #ff8aa5; font-weight: 700; text-align: right; }
-.form-footer button:disabled { cursor: wait; opacity: .72; }
-.availability-note { display:block; margin-top:8px; color:var(--muted); font-size:12px; line-height:1.45; }
-
-* { box-sizing: border-box; }
-html { background: var(--bg); color: var(--text); font-family: var(--font); max-width: 100%; overflow-x: hidden; }
-body { margin: 0; min-width: 320px; max-width: 100%; overflow-x: hidden; background: var(--bg); }
-a { color: inherit; }
-.site-header { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 5vw, 72px); border-bottom: 1px solid var(--border); background: rgba(10,10,10,.94); position: relative; z-index: 5; }
-.brand { display: flex; align-items: center; gap: 13px; color: var(--text); text-decoration: none; }
-.brand-mark { width: 48px; height: 42px; display: grid; place-items: center; border: 1px solid var(--lime); color: var(--lime); font: 700 14px var(--mono); letter-spacing: .05em; clip-path: polygon(10% 0,100% 0,100% 78%,88% 100%,0 100%,0 22%); }
-.brand-copy { display: flex; flex-direction: column; text-transform: uppercase; line-height: 1; }
-.brand-copy strong { font: 800 18px var(--display); letter-spacing: .06em; }
-.brand-copy small { color: var(--lime); font: 700 10px var(--mono); letter-spacing: .24em; margin-top: 4px; }
-.header-label { color: var(--muted); font: 700 10px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
-
-.hero { min-height: 620px; position: relative; overflow: hidden; display: flex; align-items: center; border-bottom: 1px solid var(--border); }
-.hero-grid { position: absolute; inset: 0; opacity: .15; background-image: linear-gradient(var(--border-bright) 1px, transparent 1px), linear-gradient(90deg,var(--border-bright) 1px,transparent 1px); background-size: 54px 54px; transform: perspective(500px) rotateX(64deg) scale(1.5); transform-origin: center bottom; }
-.hero-glow { position: absolute; width: 700px; height: 700px; right: -140px; top: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(243,0,58,.23), rgba(200,255,0,.04) 45%, transparent 68%); filter: blur(10px); }
-.hero::after { content: "SPN"; position: absolute; right: -2vw; bottom: -13vw; font: 800 clamp(250px, 34vw, 520px) var(--display); font-style: italic; color: transparent; -webkit-text-stroke: 1px rgba(200,255,0,.11); letter-spacing: -.06em; pointer-events: none; }
-.hero-inner { width: min(1180px, calc(100% - 40px)); margin: 0 auto; position: relative; z-index: 2; padding: 72px 0 64px; }
-.eyebrow, .section-number { margin: 0 0 18px; color: var(--lime); font: 700 11px var(--mono); letter-spacing: .24em; text-transform: uppercase; }
-h1 { margin: 0; max-width: 900px; font: 800 clamp(64px, 10vw, 142px)/.78 var(--display); text-transform: uppercase; letter-spacing: -.035em; }
-h1 em { color: var(--lime); font-style: italic; }
-.hero-copy { max-width: 620px; margin: 36px 0 0; color: #b9b5b0; font-size: 18px; line-height: 1.75; }
-.offer-strip { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; border: 1px solid var(--border-bright); background: rgba(10,10,10,.75); }
-.offer-strip div { padding: 18px 22px; border-right: 1px solid var(--border-bright); display: flex; align-items: baseline; gap: 12px; }
-.offer-strip div:last-child { border-right: 0; }
-.offer-strip span:last-child { color: var(--muted); font-size: 12px; }
-.offer-price { color: var(--lime); font: 800 28px var(--display); }
-
-.booking-shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 90px 0 110px; }
-.section-intro { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: end; margin-bottom: 46px; }
-.section-intro .section-number { grid-column: 1 / -1; margin-bottom: -25px; }
-h2 { margin: 0; font: 800 clamp(42px, 5vw, 74px)/.95 var(--display); text-transform: uppercase; }
-.section-intro > p:last-child { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
-.campaign-form { min-width: 0; border: 1px solid var(--border-bright); background: var(--surface); }
-fieldset { min-width: 0; border: 0; margin: 0; padding: 34px; border-bottom: 1px solid var(--border-bright); }
-legend { padding: 0 10px 0 0; color: var(--lime); font: 700 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
-.form-grid, .upload-grid { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
-.form-grid label, .upload-grid label { min-width: 0; }
-label > span:first-child, .full-width > span:first-child { display: block; margin-bottom: 9px; color: #c9c6c1; font-size: 12px; font-weight: 600; }
-input, select, textarea { width: 100%; border: 1px solid var(--border-bright); border-radius: 0; padding: 14px 15px; color: var(--text); background: #0c0c0c; font: 500 15px var(--font); outline: none; transition: border-color .18s, box-shadow .18s; }
-input:focus, select:focus, textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(200,255,0,.08); }
-textarea { resize: vertical; min-height: 150px; }
-select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--lime) 50%), linear-gradient(135deg, var(--lime) 50%, transparent 50%); background-position: calc(100% - 19px) 50%, calc(100% - 14px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
-.format-picker { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 24px; }
-.format-card { position: relative; display: grid; grid-template-columns: 20px 1fr auto; gap: 8px 12px; align-items: center; padding: 20px; border: 1px solid var(--border-bright); cursor: pointer; transition: border-color .18s, background .18s; }
-.format-card:has(input:checked) { border-color: var(--lime); background: rgba(200,255,0,.045); }
-.format-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.format-check { width: 17px; height: 17px; border: 1px solid #666; border-radius: 50%; position: relative; }
-.format-card input:checked + .format-check { border-color: var(--lime); }
-.format-card input:checked + .format-check::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--lime); }
-.format-name { margin: 0 !important; color: var(--text) !important; font-weight: 700 !important; }
-.format-card strong { color: var(--lime); font: 800 26px var(--display); }
-.format-card strong small { font: 500 11px var(--font); color: var(--muted); }
-.format-card > span:last-child { grid-column: 2 / -1; color: var(--muted); font-size: 12px; }
-.full-width { display: block; }
-.upload-grid { margin-top: 22px; }
-.upload-card { min-height: 190px; padding: 24px; border: 1px dashed #4a4a4a; background: #0c0c0c; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: border-color .18s, opacity .18s; }
-.upload-card:hover { border-color: var(--lime); }
-.upload-card.is-muted { opacity: .42; cursor: not-allowed; }
-.upload-icon { display: grid !important; place-items: center; width: 46px; height: 38px; margin-bottom: 13px !important; border: 1px solid var(--lime); color: var(--lime) !important; font: 700 10px var(--mono) !important; }
-.upload-card strong { font-size: 15px; }
-.upload-card > span:nth-of-type(2) { margin: 7px 0 15px; color: var(--muted); font-size: 11px; }
-.upload-card input { width: auto; max-width: 100%; padding: 8px; font-size: 12px; }
-.upload-card input::file-selector-button { border: 1px solid var(--lime); background: transparent; color: var(--lime); padding: 7px 10px; margin-right: 10px; font: 700 10px var(--mono); text-transform: uppercase; cursor: pointer; }
-.upload-card output { margin-top: 10px; color: var(--muted); font-size: 11px; }
-.form-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 34px; }
-.form-footer > div { display: flex; flex-direction: column; gap: 4px; }
-.summary-label { color: var(--muted); font: 700 9px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
-.form-footer strong { font: 800 24px var(--display); text-transform: uppercase; }
-.form-footer small { color: var(--muted); }
-button { border: 1px solid var(--lime); background: var(--lime); color: #080808; padding: 16px 20px; font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: transform .18s, background .18s; }
-button:hover { transform: translateY(-2px); background: #ddff55; }
-button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-footer { display: grid; place-items: center; padding: 54px 20px; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
-.footer-mark { color: transparent; -webkit-text-stroke: 1px var(--lime); font: 800 58px var(--display); font-style: italic; }
-footer p { margin: 2px 0 12px; color: var(--text); font: 800 20px var(--display); text-transform: uppercase; }
-footer a { color: var(--lime); font-size: 11px; text-underline-offset: 4px; }
-
-@media (max-width: 760px) {
-  .site-header { height: 66px; padding: 0 16px; }
-  .header-label { display: none; }
-  .hero { min-height: 560px; }
-  .hero-inner, .booking-shell { width: min(100% - 28px, 1180px); }
-  h1 { font-size: clamp(54px, 17vw, 72px); }
-  h1 .brand-word { display: block; }
-  h1 em, h1 em span { display: block; }
-  .hero-copy { font-size: 15px; line-height: 1.65; }
-  .offer-strip { grid-template-columns: 1fr; }
-  .offer-strip div { border-right: 0; border-bottom: 1px solid var(--border-bright); }
-  .offer-strip div:last-child { border-bottom: 0; }
-  .booking-shell { padding: 64px 0 80px; }
-  .section-intro { grid-template-columns: 1fr; gap: 18px; }
-  .section-intro .section-number { margin-bottom: 0; }
-  .form-grid, .format-picker, .upload-grid { grid-template-columns: 1fr; }
-  fieldset { padding: 26px 18px; }
-  .form-footer { padding: 22px 18px; flex-direction: column; align-items: stretch; }
-  .form-footer button { width: 100%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-}
-
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Barlow:ital,wght@0,400;0,600;1,400;1,600&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="https://www.superphoenixsports.com/" target="_blank" rel="noopener noreferrer" aria-label="Super Phoenix Sports home">
-      <span class="brand-mark" aria-hidden="true">SPN</span>
-      <span class="brand-copy"><strong>Super Phoenix</strong><small>Network</small></span>
-    </a>
-    <span class="header-label">Sponsor campaigns</span>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <p class="eyebrow">Super Phoenix Network</p>
-        <h1>Put your <span class="brand-word">brand</span><br><em>in the <span>action.</span></em></h1>
-        <p class="hero-copy">Book a focused monthly campaign across the Super Phoenix Network. Choose image or video creative, select a month and share the message you want fans to remember.</p>
-        <div class="offer-strip" aria-label="Campaign options">
-          <div><span class="offer-price">$100</span><span>Image campaign</span></div>
-          <div><span class="offer-price">$200</span><span>Video campaign</span></div>
-          <div><span class="offer-price">6</span><span>Campaigns per month</span></div>
-        </div>
+  <main class="page-shell">
+    <section class="hero-card" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Super Phoenix Network · Self-serve sponsorship</p>
+        <h1 id="page-title">Sponsor a<br>broadcast</h1>
+        <p class="hero-copy">Put your brand on SPN for <strong>$500 a month</strong>. Choose a month, upload your logo and optional broadcast creative, then review your placement.</p>
+        <p class="hero-note">Your logo runs across five weekly livestreams. An optional video ad of up to 60 seconds and optional banners can be included. A maximum of six sponsor placements are available each month.</p>
+      </div>
+      <div class="hero-art" aria-label="Super Phoenix Sports">
+        <img class="hero-phoenix" src="/assets/sps-phoenix-900.png" alt="">
+        <img class="hero-wordmark" src="/assets/sps-wordmark.png" alt="Super Phoenix Sports">
       </div>
     </section>
 
-    <section class="booking-shell">
-      <div class="section-intro">
-        <p class="section-number">01 / Campaign brief</p>
-        <h2>Plan your sponsor campaign</h2>
-        <p>Select one of the next 12 months. Each month is limited to six image or video campaigns in total.</p>
-      </div>
+    <ol class="steps" aria-label="Sponsorship steps">
+      <li class="is-active"><span>01</span>Campaign</li>
+      <li><span>02</span>Review</li>
+      <li><span>03</span>Confirmation</li>
+    </ol>
 
+    <div class="booking-layout">
       <form id="campaign-form" class="campaign-form" action="/create-checkout-session.php" method="post" enctype="multipart/form-data">
-        <input id="request-id" type="hidden" name="request_id" value="">
+        <input id="request-id" type="hidden" name="request_id">
         <fieldset>
-          <legend>Contact details</legend>
+          <legend>Your campaign</legend>
+          <p class="section-copy">Tell us who you are and where viewers should go after seeing your campaign.</p>
           <div class="form-grid">
-            <label>
-              <span>Your name</span>
-              <input type="text" name="name" autocomplete="name" required>
-            </label>
-            <label>
-              <span>Email address</span>
-              <input type="email" name="email" autocomplete="email" required>
-            </label>
-            <label>
-              <span>Organization</span>
-              <input type="text" name="organization" autocomplete="organization" required>
-            </label>
-            <label>
-              <span>Website address</span>
-              <input type="url" name="website" inputmode="url" placeholder="https://" required>
-            </label>
+            <label><span>Organization</span><input id="organization" type="text" name="organization" autocomplete="organization" required></label>
+            <label><span>Organization website</span><input type="url" name="website" inputmode="url" placeholder="https://" required></label>
+            <label><span>Contact name</span><input type="text" name="name" autocomplete="name" required></label>
+            <label><span>Contact email</span><input type="email" name="email" autocomplete="email" required></label>
+            <label class="full-width"><span>Campaign destination</span><input type="url" name="destination" inputmode="url" placeholder="https://" required></label>
+            <label class="full-width"><span>Campaign notes</span><textarea name="notes" rows="4" placeholder="Share your message, offer or promo code." required></textarea></label>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend>Campaign booking</legend>
-          <div class="form-grid">
-            <label>
-              <span>Campaign destination URL</span>
-              <input type="url" name="destination" inputmode="url" placeholder="https://" required>
-            </label>
-            <label>
-              <span>Campaign month</span>
-              <select id="campaign-month" name="month" required>
-                <option value="">Choose a month</option>
-              </select>
-              <small id="availability-note" class="availability-note">Availability is confirmed during secure checkout.</small>
-            </label>
+          <legend>Placement and creative</legend>
+          <label class="full-width month-field"><span>Campaign month</span><select id="campaign-month" name="month" required><option value="">Choose a month</option></select><small>Maximum six sponsor placements per month.</small></label>
+          <div class="plan-card" aria-label="$500 monthly sponsorship plan">
+            <div><span class="plan-kicker">One simple plan</span><strong>$500</strong><small>per month · billed monthly · cancel anytime</small></div>
+            <ul><li>Logo placement across five weekly livestreams</li><li>Optional video ad throughout the stream</li><li>Optional banners or wallpapers</li></ul>
           </div>
-
-          <div class="format-picker" role="radiogroup" aria-label="Campaign format">
-            <label class="format-card">
-              <input type="radio" name="format" value="image" checked>
-              <span class="format-check" aria-hidden="true"></span>
-              <span class="format-name">Image campaign</span>
-              <strong>$100 <small>per month</small></strong>
-              <span>Upload up to six image files.</span>
-            </label>
-            <label class="format-card">
-              <input type="radio" name="format" value="video">
-              <span class="format-check" aria-hidden="true"></span>
-              <span class="format-name">Video campaign</span>
-              <strong>$200 <small>per month</small></strong>
-              <span>Upload up to six video files.</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Creative and direction</legend>
-          <label class="full-width">
-            <span>Campaign notes</span>
-            <textarea name="notes" rows="6" placeholder="Tell us what the campaign should emphasize, the audience you want to reach and any important creative direction." required></textarea>
-          </label>
 
           <div class="upload-grid">
-            <label class="upload-card" id="image-upload-card">
-              <span class="upload-icon" aria-hidden="true">IMG</span>
-              <strong>Upload images</strong>
-              <span>PNG, JPG, WEBP or GIF. Maximum six files.</span>
-              <input id="image-files" type="file" name="images[]" accept="image/png,image/jpeg,image/webp,image/gif" multiple required>
-              <output id="image-count">No images selected</output>
-            </label>
-            <label class="upload-card is-muted" id="video-upload-card">
-              <span class="upload-icon" aria-hidden="true">VID</span>
-              <strong>Upload videos</strong>
-              <span>MP4, MOV or WEBM. Maximum six files.</span>
-              <input id="video-files" type="file" name="videos[]" accept="video/mp4,video/quicktime,video/webm" multiple disabled>
-              <output id="video-count">No videos selected</output>
-            </label>
+            <label class="upload-card"><span class="upload-tag">LOGO</span><strong>Transparent logo</strong><span>PNG or GIF, minimum 400 × 400 pixels.</span><input id="transparent-logo-file" type="file" name="transparent_logo" accept="image/png,image/gif"><output id="transparent-logo-count">No file selected</output></label>
+            <label class="upload-card"><span class="upload-tag">LOGO</span><strong>Full logo</strong><span>PNG or GIF, minimum 400 × 400 pixels.</span><input id="full-logo-file" type="file" name="full_logo" accept="image/png,image/gif"><output id="full-logo-count">No file selected</output></label>
+            <label class="upload-card"><span class="upload-tag">VIDEO</span><strong>Video advertisement <em>Optional</em></strong><span>5–60 seconds, MP4 or WEBM, 16:9 or 4:3, minimum 720p.</span><input id="video-file" type="file" name="video" accept="video/mp4,video/webm"><output id="video-count">No file selected</output></label>
+            <label class="upload-card"><span class="upload-tag">ART</span><strong>Banners or wallpapers <em>Optional</em></strong><span>PNG or JPG. Up to six files.</span><input id="banner-files" type="file" name="banners[]" accept="image/png,image/jpeg" multiple><output id="banner-count">No files selected</output></label>
+            <label class="upload-card"><span class="upload-tag">EXTRA VIDEO</span><strong>Extra video <em>Optional</em></strong><span>5–60 seconds, MP4 or WEBM, 16:9 or 4:3, minimum 720p.</span><input id="extra-video-file" type="file" name="extra_video" accept="video/mp4,video/webm"><output id="extra-video-count">No file selected</output></label>
+            <label class="upload-card"><span class="upload-tag">EXTRA IMAGE</span><strong>Extra image <em>Optional</em></strong><span>PNG, JPG or GIF.</span><input id="extra-image-file" type="file" name="extra_image" accept="image/png,image/jpeg,image/gif"><output id="extra-image-count">No file selected</output></label>
           </div>
+          <p class="validation-note">A transparent logo or full logo is required. Creative files are stored privately for campaign review.</p>
         </fieldset>
 
-        <div class="form-footer">
-          <div>
-            <span class="summary-label">Selected package</span>
-            <strong id="selected-package">Image campaign · $100</strong>
-            <small>One campaign placement for the selected month.</small>
-          </div>
-          <button id="checkout-button" type="submit">Checkout securely with Stripe <span aria-hidden="true">↗</span></button>
-        </div>
+        <div class="form-footer"><div><span>Selected plan</span><strong>SPN sponsorship · $500/month</strong></div><button id="checkout-button" type="submit">Checkout securely with Stripe <span aria-hidden="true">↗</span></button></div>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
-    </section>
+
+      <aside class="preview-column" aria-label="Campaign preview">
+        <section class="preview-card"><p class="eyebrow">SPN broadcast</p><h2>Placement preview</h2><div class="creative-preview"><img class="preview-phoenix" src="/assets/sps-phoenix-900.png" alt=""><img id="preview-logo" src="/assets/sps-wordmark.png" alt="Sample sponsor creative"><strong id="preview-organization">Your brand</strong><span>Monthly sponsor placement</span></div><p id="preview-month">Choose a campaign month · $500 · maximum six placements</p></section>
+        <section class="payment-card"><p class="eyebrow">Sponsorship payment</p><h2>Stripe</h2><p>Continue to Stripe's secure checkout to start the $500 monthly sponsorship. You can cancel the subscription at any time.</p></section>
+        <section class="spec-card"><h2>What sponsors get</h2><ul><li>Logo placement on every sponsored livestream</li><li>Optional 5–60 second video ad played throughout the stream</li><li>Five live shows each week, including tournaments, game nights and studio content</li><li>Optional campaign URL or promo code</li><li>Creative updates from the sponsor account once enabled</li><li>Automatic inclusion on the planned 24-hour SPN stream when it launches</li></ul><div class="audience-stats"><div><strong>250K</strong><span>monthly impressions</span></div><div><strong>2,000+</strong><span>live viewers per month</span></div><div><strong>5</strong><span>livestreams per week</span></div></div></section>
+      </aside>
+    </div>
   </main>
-
-  <footer>
-    <div class="footer-mark">SPN</div>
-    <p>Super Phoenix Network</p>
-    <a href="https://www.superphoenixsports.com/" target="_blank" rel="noopener noreferrer">Super Phoenix Sports</a>
-  </footer>
-
-  <script>
-(() => {
-  const monthSelect = document.querySelector('#campaign-month');
-  const formatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
-  const now = new Date();
-  document.querySelector('#request-id').value = crypto.randomUUID();
-  const availabilityNote = document.querySelector('#availability-note');
-
-  for (let offset = 0; offset < 12; offset += 1) {
-    const date = new Date(now.getFullYear(), now.getMonth() + offset, 1);
-    const option = document.createElement('option');
-    option.value = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-    option.textContent = formatter.format(date);
-    monthSelect.append(option);
-  }
-
-  const formats = [...document.querySelectorAll('input[name="format"]')];
-  const imageInput = document.querySelector('#image-files');
-  const videoInput = document.querySelector('#video-files');
-  const imageCard = document.querySelector('#image-upload-card');
-  const videoCard = document.querySelector('#video-upload-card');
-  const selectedPackage = document.querySelector('#selected-package');
-
-  function setFormat(format) {
-    const imageSelected = format === 'image';
-    imageInput.disabled = !imageSelected;
-    videoInput.disabled = imageSelected;
-    imageInput.required = imageSelected;
-    videoInput.required = !imageSelected;
-    imageCard.classList.toggle('is-muted', !imageSelected);
-    videoCard.classList.toggle('is-muted', imageSelected);
-    selectedPackage.textContent = imageSelected ? 'Image campaign · $100' : 'Video campaign · $200';
-  }
-
-  formats.forEach((input) => input.addEventListener('change', () => setFormat(input.value)));
-
-  function bindFileLimit(input, output, singular, plural) {
-    input.addEventListener('change', () => {
-      if (input.files.length > 6) {
-        input.value = '';
-        output.textContent = `Choose no more than six ${plural}`;
-        return;
-      }
-      output.textContent = input.files.length === 0
-        ? `No ${plural} selected`
-        : `${input.files.length} ${input.files.length === 1 ? singular : plural} selected`;
-    });
-  }
-
-  bindFileLimit(imageInput, document.querySelector('#image-count'), 'image', 'images');
-  bindFileLimit(videoInput, document.querySelector('#video-count'), 'video', 'videos');
-  setFormat('image');
-
-  async function loadAvailability() {
-    try {
-      const response = await fetch('/availability.php', { headers: { Accept: 'application/json' } });
-      if (!response.ok) return;
-      const data = await response.json();
-      const byMonth = new Map((data.months || []).map((month) => [month.value, month]));
-      [...monthSelect.options].forEach((option) => {
-        const month = byMonth.get(option.value);
-        if (!month) return;
-        option.disabled = month.available < 1;
-        option.dataset.available = String(month.available);
-        option.textContent = month.available < 1
-          ? `${month.label} — fully booked`
-          : `${month.label} — ${month.available} of ${month.capacity} available`;
-      });
-      availabilityNote.textContent = 'Live availability includes temporary checkout holds, paid bookings and active campaigns.';
-    } catch (error) {
-      // Static previews and an unconfigured handoff safely retain the default availability copy.
-    }
-  }
-
-  monthSelect.addEventListener('change', () => {
-    const option = monthSelect.selectedOptions[0];
-    if (option?.dataset.available) availabilityNote.textContent = `${option.dataset.available} campaign placement${option.dataset.available === '1' ? '' : 's'} currently available.`;
-  });
-  loadAvailability();
-
-  const form = document.querySelector('#campaign-form');
-  const checkoutButton = document.querySelector('#checkout-button');
-  const formStatus = document.querySelector('#form-status');
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    formStatus.textContent = '';
-
-    if (!form.reportValidity()) return;
-
-    checkoutButton.disabled = true;
-    checkoutButton.textContent = 'Opening secure checkout…';
-
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
-      });
-      const result = await response.json().catch(() => ({}));
-
-      if (!response.ok || !result.url) throw new Error(result.message || 'Checkout is not available right now.');
-      window.location.assign(result.url);
-    } catch (error) {
-      formStatus.textContent = 'Secure checkout is not available right now. Please try again later.';
-      checkoutButton.disabled = false;
-      checkoutButton.innerHTML = 'Checkout securely with Stripe <span aria-hidden="true">↗</span>';
-    }
-  });
-})();
-
-  </script>
+  <script src="/script.js"></script>
 </body>
 </html>

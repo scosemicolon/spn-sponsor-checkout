@@ -1,12 +1,13 @@
-# SPN Stripe Checkout starter
+# SPN Sponsor Checkout v1.1
 
-Public handoff for the Super Phoenix Network team. See the handoff issue for the `@Super-Phoenix` mention and the v1.0.0 release for the downloadable ZIP.
+Public handoff for the Super Phoenix Network team. Version 1.1 combines the approved SPN sponsor design with the complete Stripe Checkout, signed webhook and six-placement inventory backend.
 
-This package connects the SPN sponsor campaign form to Stripe-hosted Checkout. It is deliberately shipped without live credentials.
+The package offers one $500-per-month recurring sponsorship plan. It is deliberately shipped without live credentials, runtime data or customer uploads.
 
 ## Files
 
-- `public/index.html` — the branded sponsor form with all CSS and browser JavaScript inline.
+- `public/index.html`, `public/styles.css` and `public/script.js` — the branded responsive sponsor form and client-side creative checks.
+- `public/assets/` — the supplied SPN phoenix and wordmark artwork used by the form.
 - `create-checkout-session.php` — validates the campaign request and creates a Stripe Checkout Session.
 - `stripe-webhook.php` — verifies Stripe's signature and handles successful Checkout events.
 - `campaign-store.php` — concurrency-safe SQLite reservations, six-slot monthly capacity and private upload handling.
@@ -23,11 +24,20 @@ This package connects the SPN sponsor campaign form to Stripe-hosted Checkout. I
 3. Run `composer install --no-dev --optimize-autoloader`.
 4. Copy `.env.example` to `.env`, set restrictive permissions and enter Stripe test-mode values.
 5. Copy `spn-config.example.php` to `spn-config.php`. Set `upload_root` and `database_path` to writable directories outside the public web root. Verify the PHP service user can create, read, rename and delete there.
-6. Create one-time Stripe Prices for the $100 image campaign and $200 video campaign.
+6. Create one recurring Stripe Price for the $500 monthly sponsorship and set its ID as `STRIPE_SPONSOR_PRICE_ID`.
 7. Register the HTTPS webhook in Stripe Workbench and subscribe to `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 8. Add malware scanning before staff review. After approval, copy only reviewed media into `approved_public_root`; never execute uploaded files.
 9. Add an authenticated admin action that changes a paid campaign from `booked` to `live`, and later to `cancelled` when its run ends. The exact SQL example is at the bottom of `campaign-store.php`.
-10. Test successful, cancelled, duplicate, expired, simultaneous-sixth/seventh and webhook-retry cases before inserting live-mode credentials.
+10. Confirm `ffprobe_path` points to an executable FFprobe binary for server-side duration, resolution and aspect-ratio validation.
+11. Test successful, cancelled, duplicate, expired, simultaneous-sixth/seventh and webhook-retry cases before inserting live-mode credentials.
+
+## Sponsor creative contract
+
+- A transparent logo or full logo is required. Each accepts PNG or GIF and must be at least 400 by 400 pixels.
+- The primary video and extra video are optional. Each accepts MP4 or WEBM, must be 5 to 60 seconds long, at least 720p, and either 16:9 or 4:3.
+- Up to six optional banners or wallpapers accept PNG or JPG.
+- One optional extra image accepts PNG, JPG or GIF.
+- Browser checks improve the experience; the PHP endpoint independently validates every submitted file before creating Stripe Checkout.
 
 ## How availability works
 
@@ -37,4 +47,8 @@ This package connects the SPN sponsor campaign form to Stripe-hosted Checkout. I
 - A verified paid webhook changes `pending` to `booked` and records the Stripe event exactly once.
 - Staff publish approved artwork through a private admin control that changes `booked` to `live`. Both booked and live campaigns consume one of the six places.
 
-This SQLite connector is appropriate for one PHP server. If Super Phoenix later runs multiple application servers, move the same schema and transaction rules to managed MySQL or PostgreSQL and store media in private object storage. File bodies must not be put in Stripe metadata. The webhook—not the browser redirect—is the payment authority.
+This SQLite connector is appropriate for one PHP server. If Super Phoenix later runs multiple application servers, move the same schema and transaction rules to managed MySQL or PostgreSQL and store media in private object storage. File bodies must not be put in Stripe metadata. The webhook, not the browser redirect, is the payment authority.
+
+## Upgrading from v1.0.0
+
+Version 1.1 changes the package from the earlier image/video one-time campaign schema to one recurring sponsor plan. Use a fresh database for a new installation. If v1.0.0 already has real campaign records, migrate them deliberately before deploying this schema rather than replacing the database file.

@@ -1,4 +1,20 @@
-# SPN Sponsor Checkout v1.1
+# SPN Sponsor Checkout and Sponsor Form
+
+## SPN Sponsor Form 1.0
+
+The verified current standalone buyer form is published in `standalone-form/`. It matches the live form at `https://spn-sponsors.pages.dev` and includes:
+
+- Advertisement package: USD 300 per month, required main video and optional extra video.
+- Logo package: USD 200 per month, one required logo choice and an optional extra image.
+- Package-aware uploads that hide, disable and clear unrelated creative fields.
+- Two looping placement examples cut from a real SPN broadcast.
+- Responsive desktop and mobile layouts.
+
+Serve `standalone-form/` as a static site. The form is presentation/review-only until the SPN team connects it to a server-side database and payment workflow. `docs/SPN-DATABASE-CAPACITY-INTEGRATION-PROMPT.md` is the implementation handoff for database-backed month availability, configurable monthly capacity and atomic reservations.
+
+The existing files described below remain the older Checkout v1.1 starter. They are preserved for release history and must not be connected to Sponsor Form 1.0 without updating their package IDs, prices, creative rules and server-side validation to match the new form.
+
+## Checkout v1.1 starter
 
 Public handoff for the Super Phoenix Network team. Version 1.1 combines the approved SPN sponsor design with the complete Stripe Checkout, signed webhook and six-placement inventory backend.
 
